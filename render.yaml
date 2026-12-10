@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: night-watch
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    # State is in memory: a sleeping instance would lose a night. Keep the
+    # service always on (or ping /health every few minutes).
+    autoDeploy: false
+    envVars:
+      - key: COMPILER_MODE
+        value: live
+      # The Puku key.  Set it in the Render dashboard (sync: false); never
+      # put it in this file.
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api-cli.puku.sh/v1
+      - key: LLM_MODEL
+        value: puku-ai-2.8
+      - key: LLM_API_STYLE
+        value: puku
+      # A pk_live_... key goes in "x-api-key"; a JWT in "Authorization: Bearer".
+      # Left unset, the header is chosen from the key's own shape.
+      # - key: LLM_API_KEY_HEADER
+      #   value: x-api-key
+      # The provider deadline.  The contest allows 8 s per event, so this is
+      # capped in the code as well.
+      - key: LLM_TIMEOUT_SECONDS
+        value: "6"
+      - key: LLM_MAX_TOKENS
+        value: "1200"

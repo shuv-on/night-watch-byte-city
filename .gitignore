@@ -1,0 +1,106 @@
+# --- secrets ----------------------------------------------------------------
+# The local .env holds the Puku API token.  Never commit it.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# --- the specification and the contest files --------------------------------
+# The implementation spec and the original contest files (the Night 0 JSON
+# and the three PDFs) are not part of the source tree.
+NIGHT_WATCH_IMPLEMENTATION_SPEC*.md
+*.pdf
+docs/
+
+# --- tool / editor state ----------------------------------------------------
+.puku-cli/
+.claude/
+.cursor/
+.vscode/
+.idea/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# --- python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- virtual environments ----------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# --- coverage / test output --------------------------------------------------
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.pytest_cache/
+.cache
+nosetests.xml
+.hypothesis/
+
+# --- logs and temporary files ------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+
+# --- notebooks ---------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- deployment / hosting ---------------------------------------------------
+.render/
+.wrangler/
+.netlify/
+.vercel/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# --- OS ---------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
